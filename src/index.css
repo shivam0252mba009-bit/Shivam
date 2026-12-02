@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* SAP S/4HANA Fiori Morning Horizon / Quartz Light Design Tokens */
+    --sap-shell-bg: #1D2D3E;
+    --sap-shell-hover: #293E54;
+    --sap-canvas-bg: #F5F6F7;
+    --sap-tile-bg: #FFFFFF;
+    --sap-tile-border: #D9E0E6;
+    --sap-header-bg: #FFFFFF;
+    --sap-table-header-bg: #F2F4F7;
+    --sap-table-border: #D9E0E6;
+    --sap-row-hover: #EBF5FF;
+    --sap-brand: #0A6ED1;
+    --sap-brand-hover: #0052B4;
+    --sap-text-primary: #1D2D3E;
+    --sap-text-secondary: #556B82;
+    --sap-positive: #107E3E;
+    --sap-critical: #DF6E0C;
+    --sap-negative: #BB0000;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--sap-canvas-bg);
+    color: var(--sap-text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* SAP Fiori Tile / Card Container */
+  .sap-tile {
+    background-color: var(--sap-tile-bg);
+    border: 1px solid var(--sap-tile-border);
+    border-radius: 6px;
+  }
+
+  /* SAP Fiori Analytical List / ALV Data Grid Table */
+  .sap-alv-table {
+    width: 100%;
+    font-size: 0.75rem;
+    border-collapse: collapse;
+  }
+
+  .sap-alv-table thead {
+    background-color: var(--sap-table-header-bg);
+    border-bottom: 1px solid #C8D1DA;
+    color: #354A5F;
+  }
+
+  .sap-alv-table thead th {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .sap-alv-table tbody tr {
+    border-bottom: 1px solid #EAEEF2;
+    transition: background-color 120ms ease;
+  }
+
+  .sap-alv-table tbody tr:hover {
+    background-color: var(--sap-row-hover);
+  }
+
+  /* SAP Fiori IconTabBar */
+  .sap-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--sap-tile-border);
+  }
+
+  .sap-tab-btn {
+    position: relative;
+    padding: 0.65rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sap-text-secondary);
+    transition: color 150ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .sap-tab-btn:hover {
+    color: var(--sap-text-primary);
+  }
+
+  .sap-tab-btn[data-active="true"] {
+    color: var(--sap-brand);
+  }
+
+  .sap-tab-btn[data-active="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    background-color: var(--sap-brand);
+    border-radius: 2px 2px 0 0;
+  }
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
